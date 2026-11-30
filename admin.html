@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NOVA 운영진</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1d3a'/%3E%3Cpath d='M32 8 C34 26 38 30 56 32 C38 34 34 38 32 56 C30 38 26 34 8 32 C26 30 30 26 32 8Z' fill='%23f3f1ec'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1d3a;--navy2:#08132a;--ice:#9fd6f2;--ink:#f3f1ec;--mute:#a9bccb;--line:rgba(243,241,236,.14)}
+*{box-sizing:border-box;min-width:0}
+html{background:#04070e}
+body{margin:0;background:radial-gradient(120% 900px at 80% -10%,#13284f 0%,var(--navy2) 55%,#04070e 100%) no-repeat,#04070e;color:var(--ink);font:15px/1.55 "Noto Sans KR",sans-serif;min-height:100vh;word-break:keep-all}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ice)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
+.logo{font-size:22px}.logo small{display:block;font:700 11px/1 Archivo,sans-serif;font-stretch:115%;color:var(--ice);letter-spacing:.12em;margin-top:6px}
+.ghost{background:transparent;border:1px solid rgba(243,241,236,.3);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}
+.ghost:hover{border-color:var(--ice)}
+.pill{background:linear-gradient(135deg,var(--ink),var(--ice));color:var(--navy);border:0;border-radius:999px;padding:0 22px;min-height:46px;font-weight:800;cursor:pointer}
+.pill:disabled{opacity:.6}
+/* login */
+.login{max-width:380px;margin:12vh auto 0}
+.login h1{font-size:clamp(40px,12vw,64px);line-height:.95;margin:0 0 10px}
+.login p{color:var(--mute);margin:0 0 26px}
+.field{display:block;margin-bottom:16px}
+.field span{display:block;font-size:13px;color:var(--ice);font-weight:700;margin-bottom:6px}
+.field input{width:100%;background:rgba(8,19,42,.6);border:1px solid rgba(243,241,236,.25);border-radius:6px;padding:13px 14px;font-size:16px}
+.field input:focus,.f input:focus,.f select:focus,textarea:focus{outline:2px solid var(--ice);outline-offset:1px}
+.msg{color:#ffb4a8;min-height:22px;font-size:14px;margin:4px 0 12px}
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:rgba(8,19,42,.45)}
+.kpi b{display:block;font:900 clamp(28px,5vw,40px)/1 Archivo,sans-serif;font-stretch:125%}
+.kpi span{font-size:13px;color:var(--mute)}
+.breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.bk{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:rgba(8,19,42,.35)}
+.bk h3{margin:0 0 8px;font-size:13px;color:var(--ice)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:13px;padding:3px 0}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(243,241,236,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--ice))}
+/* toolbar */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.f input,.f select{background:rgba(8,19,42,.6);border:1px solid rgba(243,241,236,.25);border-radius:999px;padding:10px 16px;min-height:42px;font-size:16px}
+.f input{width:min(320px,100%)}
+.tools .sp{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid rgba(243,241,236,.25);background:transparent;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px;min-height:36px}
+.chip.on{background:var(--ink);color:var(--navy);border-color:var(--ink);font-weight:700}
+/* list */
+.list{display:grid;gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(8,19,42,.55);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr);gap:18px}
+.who b{font-size:18px}
+.who .tel{display:block;margin-top:2px;font-size:15px}
+.who small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+dl{margin:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 10px;font-size:13.5px}
+dt{color:var(--mute)}dd{margin:0}
+.side{display:grid;gap:8px;align-content:start}
+.side select{width:100%;background:var(--navy);border:1px solid rgba(243,241,236,.3);border-radius:8px;padding:9px 10px;min-height:42px;font-size:15px}
+.side textarea{width:100%;min-height:64px;background:rgba(8,19,42,.6);border:1px solid rgba(243,241,236,.2);border-radius:8px;padding:8px 10px;font-size:14px;resize:vertical}
+.saved{font-size:12px;color:var(--ice);min-height:16px}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:3px}
+.st-신규{background:var(--ice);color:var(--navy)}.st-연락완료{background:rgba(243,241,236,.18)}.st-확정{background:var(--ink);color:var(--navy)}.st-보류{background:rgba(255,180,168,.25);color:#ffd6cf}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--mute)}
+.hide{display:none!important}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start}header .ghost{padding:7px 12px;min-height:38px;font-size:13px}}
+@media(max-width:860px){.card{grid-template-columns:1fr;gap:12px}.breakdown{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+ <section id="vLogin" class="login hide">
+  <h1 class="wide">NOVA<br>ADMIN.</h1>
+  <p>운영진 전용 페이지입니다. 등록된 계정으로 로그인해 주시기 바랍니다.</p>
+  <form id="fLogin">
+   <label class="field"><span>이메일</span><input id="em" type="email" autocomplete="username" required></label>
+   <label class="field"><span>비밀번호</span><input id="pw" type="password" autocomplete="current-password" required></label>
+   <p class="msg" id="lMsg" role="alert"></p>
+   <button class="pill" id="lBtn" type="submit">로그인</button>
+  </form>
+ </section>
+
+ <section id="vApp" class="hide">
+  <header>
+   <div class="logo wide">NOVA<small>APPLICATIONS · 운영진</small></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+    <button class="ghost" id="bRefresh" type="button">새로고침</button>
+    <button class="ghost" id="bCsv" type="button">엑셀(CSV) 받기</button>
+    <button class="ghost" id="bOut" type="button">로그아웃</button>
+   </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="breakdown" id="bks"></div>
+
+  <div class="tools">
+   <label class="f"><input id="q" type="search" placeholder="이름 · 연락처 검색" aria-label="검색"></label>
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="list" id="list"></div>
+ </section>
+
+ <p id="vLoad" style="margin-top:30vh;text-align:center;color:var(--mute)">불러오는 중입니다…</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://thugxamfaltswetjpkaj.supabase.co',SB_KEY='sb_publishable_qtRLnFzBu7D08rwPUrgM2Q_TXUeyXRo';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN={"Male":"남성","Female":"여성","New to rugby":"처음입니다","Under 1 year":"1년 미만","1–3 years":"1~3년","3+ years · former player":"3년 이상 · 선수 출신","Fun · fitness":"취미 · 운동","Competition":"대회 출전","Both":"둘 다","Every Saturday":"매주 참여 가능","Every other week / 1–2 a month":"격주 · 월 1–2회 가능","Occasionally":"가끔 참여 가능","Saturdays don't work":"토요일은 어려움","Instagram":"인스타그램","A friend":"지인 소개","Rugby community":"럭비 커뮤니티","Other":"기타"};
+const ko=v=>EN[v]||v||'';
+const STATUS=['신규','연락 완료','확정','보류'];
+let rows=[],filter='전체',query='';
+
+function show(v){['vLogin','vApp','vLoad'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
+function fmt(d){const t=new Date(d);return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`}
+function norm(r){return {...r,gender:ko(r.gender),experience:ko(r.experience),goal:ko(r.goal),sat:(r.availability||[]).map(ko).join(', '),referral:ko(r.referral)}}
+
+async function start(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){show('vLogin');return}
+ const {data:adm,error}=await sb.from('nova_admins').select('email').limit(1);
+ if(error||!adm||!adm.length){await sb.auth.signOut();show('vLogin');$('lMsg').textContent='운영진으로 등록되지 않은 계정입니다.';return}
+ show('vApp');load();
+}
+$('fLogin').addEventListener('submit',async e=>{
+ e.preventDefault();$('lMsg').textContent='';$('lBtn').disabled=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ $('lBtn').disabled=false;
+ if(error){$('lMsg').textContent='이메일 또는 비밀번호를 확인해 주시기 바랍니다.';return}
+ start();
+});
+$('bOut').onclick=async()=>{await sb.auth.signOut();rows=[];show('vLogin')};
+$('bRefresh').onclick=()=>load();
+
+async function load(){
+ $('list').innerHTML='<div class="empty">불러오는 중입니다…</div>';
+ const {data,error}=await sb.from('nova_applications').select('*').order('created_at',{ascending:false});
+ if(error){$('list').innerHTML='<div class="empty">불러오지 못했습니다. 새로고침해 주시기 바랍니다.</div>';return}
+ rows=data.map(norm);render();
+}
+
+function count(key){const m={};rows.forEach(r=>{(key==='sat'?(r.sat?r.sat.split(', '):[]):[r[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function render(){
+ const n=rows.length,by=s=>rows.filter(r=>r.status===s).length;
+ const week=rows.filter(r=>Date.now()-new Date(r.created_at)<7*864e5).length;
+ $('kpis').innerHTML=[['전체 신청',n],['신규 (미연락)',by('신규')],['확정',by('확정')],['최근 7일',week]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('bks').innerHTML=[['경험','experience'],['토요일 참여','sat'],['유니폼 사이즈','jersey_size']].map(([t,k])=>{
+  const c=count(k);return `<div class="bk"><h3>${t}</h3>${c.length?c.map(([v,x])=>`<div class="row"><span>${esc(v)}</span><b>${x}</b><div class="bar"><i style="width:${n?Math.round(x/n*100):0}%"></i></div></div>`).join(''):'<div class="row"><span style="color:var(--mute)">아직 없습니다</span></div>'}</div>`}).join('');
+ $('chips').innerHTML=['전체',...STATUS].map(s=>`<button type="button" class="chip${s===filter?' on':''}" data-s="${s}">${s} ${s==='전체'?n:by(s)}</button>`).join('');
+ const q=query.replace(/-/g,'').toLowerCase();
+ const list=rows.filter(r=>(filter==='전체'||r.status===filter)&&(!q||(r.name||'').toLowerCase().includes(q)||(r.phone||'').replace(/-/g,'').includes(q)));
+ if(!list.length){$('list').innerHTML=`<div class="empty">${n?'조건에 맞는 신청이 없습니다.':'아직 신청이 없습니다.'}</div>`;return}
+ $('list').innerHTML=list.map(r=>`<article class="card" data-id="${esc(r.id)}">
+  <div class="who"><b>${esc(r.name)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(r.status)}</span>
+   <a class="tel" href="tel:${esc((r.phone||'').replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a>
+   <small>${fmt(r.created_at)} 신청 · ${r.lang==='en'?'영문':'국문'}</small></div>
+  <dl><dt>출생연도</dt><dd>${esc(r.birth_year||'-')}</dd><dt>성별</dt><dd>${esc(r.gender||'-')}</dd><dt>경험</dt><dd>${esc(r.experience)}</dd><dt>목표</dt><dd>${esc(r.goal)}</dd><dt>토요일</dt><dd>${esc(r.sat||'-')}</dd><dt>사이즈</dt><dd>${esc(r.jersey_size)}</dd><dt>알게 된 경로</dt><dd>${esc(r.referral||'-')}</dd><dt>남긴 말</dt><dd>${esc(r.message||'-')}</dd></dl>
+  <div class="side"><select aria-label="상태">${STATUS.map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select>
+   <textarea placeholder="운영진 메모 (지원자에게 보이지 않습니다)" aria-label="운영진 메모">${esc(r.admin_note||'')}</textarea><span class="saved"></span></div>
+ </article>`).join('');
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.s;render()});
+$('q').addEventListener('input',e=>{query=e.target.value.trim();render()});
+
+async function save(card,patch){
+ const id=card.dataset.id,ok=card.querySelector('.saved');ok.textContent='저장 중…';
+ const {error}=await sb.from('nova_applications').update(patch).eq('id',id);
+ if(error){ok.textContent='저장하지 못했습니다.';return}
+ const r=rows.find(x=>x.id===id);Object.assign(r,patch);ok.textContent='저장되었습니다 ✓';
+ if(patch.status)render();
+}
+$('list').addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)return;
+ if(e.target.tagName==='SELECT')save(c,{status:e.target.value});
+ if(e.target.tagName==='TEXTAREA')save(c,{admin_note:e.target.value});
+});
+
+$('bCsv').onclick=()=>{
+ const H=[['신청일시','created_at'],['상태','status'],['이름','name'],['연락처','phone'],['출생연도','birth_year'],['성별','gender'],['경험','experience'],['목표','goal'],['토요일 참여','sat'],['사이즈','jersey_size'],['알게 된 경로','referral'],['남긴 말','message'],['운영진 메모','admin_note'],['언어','lang']];
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const csv='﻿'+[H.map(h=>cell(h[0])).join(','),...rows.map(r=>H.map(([,k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('ko-KR'):r[k])).join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const d=new Date();a.download=`NOVA_신청자_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
+ document.body.appendChild(a);a.click();a.remove();
+};
+
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')show('vLogin')});
+start();
+}
+</script>
+</body>
+</html>
