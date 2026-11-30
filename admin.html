@@ -67,6 +67,10 @@ dt{color:var(--mute)}dd{margin:0}
 .st-신규{background:var(--ice);color:var(--navy)}.st-연락완료{background:rgba(243,241,236,.18)}.st-확정{background:var(--ink);color:var(--navy)}.st-보류{background:rgba(255,180,168,.25);color:#ffd6cf}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--mute)}
 .hide{display:none!important}
+.lsw{display:inline-flex;border:1px solid rgba(243,241,236,.3);border-radius:999px;overflow:hidden}.lsw button{background:transparent;border:0;padding:0 14px;min-height:40px;font:800 13px/1 Archivo,sans-serif;cursor:pointer;color:var(--ink)}.lsw button.on{background:var(--ink);color:var(--navy)}
+.hb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.hb{justify-content:flex-start}}
+.ltop{display:flex;justify-content:flex-end;margin-bottom:8px}
 @media(max-width:600px){header{flex-direction:column;align-items:flex-start}header .ghost{padding:7px 12px;min-height:38px;font-size:13px}}
 @media(max-width:860px){.card{grid-template-columns:1fr;gap:12px}.breakdown{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -75,23 +79,25 @@ dt{color:var(--mute)}dd{margin:0}
 <div class="wrap">
 
  <section id="vLogin" class="login hide">
+  <div class="ltop"><div class="lsw"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div></div>
   <h1 class="wide">NOVA<br>ADMIN.</h1>
-  <p>운영진 전용 페이지입니다. 등록된 계정으로 로그인해 주시기 바랍니다.</p>
+  <p data-k="intro"></p>
   <form id="fLogin">
-   <label class="field"><span>이메일</span><input id="em" type="email" autocomplete="username" required></label>
-   <label class="field"><span>비밀번호</span><input id="pw" type="password" autocomplete="current-password" required></label>
+   <label class="field"><span data-k="email"></span><input id="em" type="email" autocomplete="username" required></label>
+   <label class="field"><span data-k="pw"></span><input id="pw" type="password" autocomplete="current-password" required></label>
    <p class="msg" id="lMsg" role="alert"></p>
-   <button class="pill" id="lBtn" type="submit">로그인</button>
+   <button class="pill" id="lBtn" type="submit" data-k="login"></button>
   </form>
  </section>
 
  <section id="vApp" class="hide">
   <header>
-   <div class="logo wide">NOVA<small>APPLICATIONS · 운영진</small></div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-    <button class="ghost" id="bRefresh" type="button">새로고침</button>
-    <button class="ghost" id="bCsv" type="button">엑셀(CSV) 받기</button>
-    <button class="ghost" id="bOut" type="button">로그아웃</button>
+   <div class="logo wide">NOVA<small data-k="sub"></small></div>
+   <div class="hb">
+    <div class="lsw"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
+    <button class="ghost" id="bRefresh" type="button" data-k="refresh"></button>
+    <button class="ghost" id="bCsv" type="button" data-k="csv"></button>
+    <button class="ghost" id="bOut" type="button" data-k="logout"></button>
    </div>
   </header>
 
@@ -99,13 +105,13 @@ dt{color:var(--mute)}dd{margin:0}
   <div class="breakdown" id="bks"></div>
 
   <div class="tools">
-   <label class="f"><input id="q" type="search" placeholder="이름 · 연락처 검색" aria-label="검색"></label>
+   <label class="f"><input id="q" type="search" data-kp="search"></label>
    <div class="chips" id="chips"></div>
   </div>
   <div class="list" id="list"></div>
  </section>
 
- <p id="vLoad" style="margin-top:30vh;text-align:center;color:var(--mute)">불러오는 중입니다…</p>
+ <p id="vLoad" style="margin-top:30vh;text-align:center;color:var(--mute)" data-k="loading"></p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -116,8 +122,32 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EN={"Male":"남성","Female":"여성","New to rugby":"처음입니다","Under 1 year":"1년 미만","1–3 years":"1~3년","3+ years · former player":"3년 이상 · 선수 출신","Fun · fitness":"취미 · 운동","Competition":"대회 출전","Both":"둘 다","Every Saturday":"매주 참여 가능","Every other week / 1–2 a month":"격주 · 월 1–2회 가능","Occasionally":"가끔 참여 가능","Saturdays don't work":"토요일은 어려움","Instagram":"인스타그램","A friend":"지인 소개","Rugby community":"럭비 커뮤니티","Other":"기타"};
+const KO2EN=Object.fromEntries(Object.entries(EN).map(([e,k])=>[k,e]));
 const ko=v=>EN[v]||v||'';
 const STATUS=['신규','연락 완료','확정','보류'];
+const I={ko:{intro:'운영진 전용 페이지입니다. 등록된 계정으로 로그인해 주시기 바랍니다.',email:'이메일',pw:'비밀번호',login:'로그인',sub:'APPLICATIONS · 운영진',refresh:'새로고침',csv:'엑셀(CSV) 받기',logout:'로그아웃',search:'이름 · 연락처 검색',loading:'불러오는 중입니다…',
+ notAdmin:'운영진으로 등록되지 않은 계정입니다.',badLogin:'이메일 또는 비밀번호를 확인해 주시기 바랍니다.',loadFail:'불러오지 못했습니다. 새로고침해 주시기 바랍니다.',
+ kTotal:'전체 신청',kNew:'신규 (미연락)',kDone:'확정',kWeek:'최근 7일',bExp:'경험',bSat:'토요일 참여',bSize:'유니폼 사이즈',none:'아직 없습니다',all:'전체',
+ noMatch:'조건에 맞는 신청이 없습니다.',noRows:'아직 신청이 없습니다.',applied:'신청',langKo:'국문',langEn:'영문',
+ birth:'출생연도',gender:'성별',exp:'경험',goal:'목표',sat:'토요일',size:'사이즈',ref:'알게 된 경로',msg:'남긴 말',status:'상태',note:'운영진 메모 (지원자에게 보이지 않습니다)',saving:'저장 중…',saved:'저장되었습니다 ✓',saveFail:'저장하지 못했습니다.',
+ st:{'신규':'신규','연락 완료':'연락 완료','확정':'확정','보류':'보류'},
+ csvH:['신청일시','상태','이름','연락처','출생연도','성별','경험','목표','토요일 참여','사이즈','알게 된 경로','남긴 말','운영진 메모','언어'],file:'NOVA_신청자'},
+ en:{intro:'Staff only. Please sign in with your registered account.',email:'Email',pw:'Password',login:'Sign in',sub:'APPLICATIONS · STAFF',refresh:'Refresh',csv:'Download CSV',logout:'Sign out',search:'Search name or phone',loading:'Loading…',
+ notAdmin:'This account is not registered as staff.',badLogin:'Please check your email or password.',loadFail:'Could not load. Please refresh.',
+ kTotal:'Total',kNew:'New (not contacted)',kDone:'Confirmed',kWeek:'Last 7 days',bExp:'Experience',bSat:'Saturday',bSize:'Jersey size',none:'None yet',all:'All',
+ noMatch:'No applications match.',noRows:'No applications yet.',applied:'applied',langKo:'Korean',langEn:'English',
+ birth:'Birth year',gender:'Gender',exp:'Experience',goal:'Goal',sat:'Saturday',size:'Size',ref:'Heard via',msg:'Message',status:'Status',note:'Staff note (not visible to applicants)',saving:'Saving…',saved:'Saved ✓',saveFail:'Could not save.',
+ st:{'신규':'New','연락 완료':'Contacted','확정':'Confirmed','보류':'On hold'},
+ csvH:['Applied at','Status','Name','Phone','Birth year','Gender','Experience','Goal','Saturday','Size','Heard via','Message','Staff note','Language'],file:'NOVA_applicants'}};
+let lang='ko';try{lang=localStorage.getItem('nova-lang')||((navigator.language||'').startsWith('ko')?'ko':'en')}catch(e){}
+const t=k=>I[lang][k];
+const dv=v=>lang==='en'?(KO2EN[v]||v):v;
+function applyLang(){document.documentElement.lang=lang;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+ document.querySelectorAll('[data-kp]').forEach(e=>{e.placeholder=t(e.dataset.kp);e.setAttribute('aria-label',t(e.dataset.kp))});
+ document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ if(rows.length||!$('vApp').classList.contains('hide'))render();}
+document.addEventListener('click',e=>{const b=e.target.closest('.lsw button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('nova-lang',lang)}catch(_){};if($('lMsg').textContent)$('lMsg').textContent='';applyLang()});
 let rows=[],filter='전체',query='';
 
 function show(v){['vLogin','vApp','vLoad'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
@@ -128,23 +158,23 @@ async function start(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){show('vLogin');return}
  const {data:adm,error}=await sb.from('nova_admins').select('email').limit(1);
- if(error||!adm||!adm.length){await sb.auth.signOut();show('vLogin');$('lMsg').textContent='운영진으로 등록되지 않은 계정입니다.';return}
+ if(error||!adm||!adm.length){await sb.auth.signOut();show('vLogin');$('lMsg').textContent=t('notAdmin');return}
  show('vApp');load();
 }
 $('fLogin').addEventListener('submit',async e=>{
  e.preventDefault();$('lMsg').textContent='';$('lBtn').disabled=true;
  const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
  $('lBtn').disabled=false;
- if(error){$('lMsg').textContent='이메일 또는 비밀번호를 확인해 주시기 바랍니다.';return}
+ if(error){$('lMsg').textContent=t('badLogin');return}
  start();
 });
 $('bOut').onclick=async()=>{await sb.auth.signOut();rows=[];show('vLogin')};
 $('bRefresh').onclick=()=>load();
 
 async function load(){
- $('list').innerHTML='<div class="empty">불러오는 중입니다…</div>';
+ $('list').innerHTML=`<div class="empty">${t('loading')}</div>`;
  const {data,error}=await sb.from('nova_applications').select('*').order('created_at',{ascending:false});
- if(error){$('list').innerHTML='<div class="empty">불러오지 못했습니다. 새로고침해 주시기 바랍니다.</div>';return}
+ if(error){$('list').innerHTML=`<div class="empty">${t('loadFail')}</div>`;return}
  rows=data.map(norm);render();
 }
 
@@ -152,30 +182,30 @@ function count(key){const m={};rows.forEach(r=>{(key==='sat'?(r.sat?r.sat.split(
 function render(){
  const n=rows.length,by=s=>rows.filter(r=>r.status===s).length;
  const week=rows.filter(r=>Date.now()-new Date(r.created_at)<7*864e5).length;
- $('kpis').innerHTML=[['전체 신청',n],['신규 (미연락)',by('신규')],['확정',by('확정')],['최근 7일',week]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
- $('bks').innerHTML=[['경험','experience'],['토요일 참여','sat'],['유니폼 사이즈','jersey_size']].map(([t,k])=>{
-  const c=count(k);return `<div class="bk"><h3>${t}</h3>${c.length?c.map(([v,x])=>`<div class="row"><span>${esc(v)}</span><b>${x}</b><div class="bar"><i style="width:${n?Math.round(x/n*100):0}%"></i></div></div>`).join(''):'<div class="row"><span style="color:var(--mute)">아직 없습니다</span></div>'}</div>`}).join('');
- $('chips').innerHTML=['전체',...STATUS].map(s=>`<button type="button" class="chip${s===filter?' on':''}" data-s="${s}">${s} ${s==='전체'?n:by(s)}</button>`).join('');
+ $('kpis').innerHTML=[[t('kTotal'),n],[t('kNew'),by('신규')],[t('kDone'),by('확정')],[t('kWeek'),week]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('bks').innerHTML=[[t('bExp'),'experience'],[t('bSat'),'sat'],[t('bSize'),'jersey_size']].map(([t,k])=>{
+  const c=count(k);return `<div class="bk"><h3>${t}</h3>${c.length?c.map(([v,x])=>`<div class="row"><span>${esc(dv(v))}</span><b>${x}</b><div class="bar"><i style="width:${n?Math.round(x/n*100):0}%"></i></div></div>`).join(''):`<div class="row"><span style="color:var(--mute)">${t('none')}</span></div>`}</div>`}).join('');
+ $('chips').innerHTML=['전체',...STATUS].map(s=>`<button type="button" class="chip${s===filter?' on':''}" data-s="${s}">${s==='전체'?t('all'):t('st')[s]} ${s==='전체'?n:by(s)}</button>`).join('');
  const q=query.replace(/-/g,'').toLowerCase();
  const list=rows.filter(r=>(filter==='전체'||r.status===filter)&&(!q||(r.name||'').toLowerCase().includes(q)||(r.phone||'').replace(/-/g,'').includes(q)));
- if(!list.length){$('list').innerHTML=`<div class="empty">${n?'조건에 맞는 신청이 없습니다.':'아직 신청이 없습니다.'}</div>`;return}
+ if(!list.length){$('list').innerHTML=`<div class="empty">${n?t('noMatch'):t('noRows')}</div>`;return}
  $('list').innerHTML=list.map(r=>`<article class="card" data-id="${esc(r.id)}">
-  <div class="who"><b>${esc(r.name)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(r.status)}</span>
+  <div class="who"><b>${esc(r.name)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(t('st')[r.status]||r.status)}</span>
    <a class="tel" href="tel:${esc((r.phone||'').replace(/[^0-9+]/g,''))}">${esc(r.phone)}</a>
-   <small>${fmt(r.created_at)} 신청 · ${r.lang==='en'?'영문':'국문'}</small></div>
-  <dl><dt>출생연도</dt><dd>${esc(r.birth_year||'-')}</dd><dt>성별</dt><dd>${esc(r.gender||'-')}</dd><dt>경험</dt><dd>${esc(r.experience)}</dd><dt>목표</dt><dd>${esc(r.goal)}</dd><dt>토요일</dt><dd>${esc(r.sat||'-')}</dd><dt>사이즈</dt><dd>${esc(r.jersey_size)}</dd><dt>알게 된 경로</dt><dd>${esc(r.referral||'-')}</dd><dt>남긴 말</dt><dd>${esc(r.message||'-')}</dd></dl>
-  <div class="side"><select aria-label="상태">${STATUS.map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select>
-   <textarea placeholder="운영진 메모 (지원자에게 보이지 않습니다)" aria-label="운영진 메모">${esc(r.admin_note||'')}</textarea><span class="saved"></span></div>
+   <small>${fmt(r.created_at)} ${t('applied')} · ${r.lang==='en'?t('langEn'):t('langKo')}</small></div>
+  <dl><dt>${t('birth')}</dt><dd>${esc(r.birth_year||'-')}</dd><dt>${t('gender')}</dt><dd>${esc(dv(r.gender)||'-')}</dd><dt>${t('exp')}</dt><dd>${esc(dv(r.experience))}</dd><dt>${t('goal')}</dt><dd>${esc(dv(r.goal))}</dd><dt>${t('sat')}</dt><dd>${esc(r.sat?r.sat.split(', ').map(dv).join(', '):'-')}</dd><dt>${t('size')}</dt><dd>${esc(r.jersey_size)}</dd><dt>${t('ref')}</dt><dd>${esc(dv(r.referral)||'-')}</dd><dt>${t('msg')}</dt><dd>${esc(r.message||'-')}</dd></dl>
+  <div class="side"><select aria-label="${t('status')}">${STATUS.map(s=>`<option value="${s}"${s===r.status?' selected':''}>${t('st')[s]}</option>`).join('')}</select>
+   <textarea placeholder="${t('note')}" aria-label="${t('note')}">${esc(r.admin_note||'')}</textarea><span class="saved"></span></div>
  </article>`).join('');
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.s;render()});
 $('q').addEventListener('input',e=>{query=e.target.value.trim();render()});
 
 async function save(card,patch){
- const id=card.dataset.id,ok=card.querySelector('.saved');ok.textContent='저장 중…';
+ const id=card.dataset.id,ok=card.querySelector('.saved');ok.textContent=t('saving');
  const {error}=await sb.from('nova_applications').update(patch).eq('id',id);
- if(error){ok.textContent='저장하지 못했습니다.';return}
- const r=rows.find(x=>x.id===id);Object.assign(r,patch);ok.textContent='저장되었습니다 ✓';
+ if(error){ok.textContent=t('saveFail');return}
+ const r=rows.find(x=>x.id===id);Object.assign(r,patch);ok.textContent=t('saved');
  if(patch.status)render();
 }
 $('list').addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)return;
@@ -184,16 +214,16 @@ $('list').addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)
 });
 
 $('bCsv').onclick=()=>{
- const H=[['신청일시','created_at'],['상태','status'],['이름','name'],['연락처','phone'],['출생연도','birth_year'],['성별','gender'],['경험','experience'],['목표','goal'],['토요일 참여','sat'],['사이즈','jersey_size'],['알게 된 경로','referral'],['남긴 말','message'],['운영진 메모','admin_note'],['언어','lang']];
+ const H=['created_at','status','name','phone','birth_year','gender','experience','goal','sat','jersey_size','referral','message','admin_note','lang'].map((k,i)=>[t('csvH')[i],k]);
  const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
- const csv='﻿'+[H.map(h=>cell(h[0])).join(','),...rows.map(r=>H.map(([,k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString('ko-KR'):r[k])).join(','))].join('\r\n');
+ const csv='﻿'+[H.map(h=>cell(h[0])).join(','),...rows.map(r=>H.map(([,k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString(lang==='en'?'en-GB':'ko-KR'):k==='status'?t('st')[r[k]]:k==='sat'?(r.sat||'').split(', ').map(dv).join(', '):dv(r[k]))).join(','))].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- const d=new Date();a.download=`NOVA_신청자_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
+ const d=new Date();a.download=`${t('file')}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
  document.body.appendChild(a);a.click();a.remove();
 };
 
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')show('vLogin')});
-start();
+applyLang();start();
 }
 </script>
 </body>
