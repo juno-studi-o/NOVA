@@ -82,7 +82,7 @@ figcaption{font-size:13.5px;font-weight:500;color:var(--mut);margin-top:10px;tex
 .sum::before,footer::before{display:none}
 .sum .wrap,footer .wrap{position:relative}
 .sum h3{font-size:clamp(30px,5vw,52px);margin:0 0 12px}
-.sum p{margin:0;max-width:60ch;font-size:18px;color:#cfd6e4}
+.sum p{margin:0;max-width:60ch;font-size:18px;color:#D9D7D1}
 .sum .refl{margin-top:24px;max-width:240px}
 h3.sec{font-size:clamp(28px,4vw,40px);margin:0 0 6px;color:var(--navy)}
 .sub{color:var(--mut);margin:0 0 22px}
@@ -90,7 +90,7 @@ h3.sec{font-size:clamp(28px,4vw,40px);margin:0 0 6px;color:var(--navy)}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0;padding:10px 16px;min-height:44px;font:700 13px/1 "JASO Sans","JASO Sans Pro","Noto Sans KR",sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center}
 .chip b{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;color:var(--gb)}
 .chip[aria-current=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.chip[aria-current=true] b{color:#9fd3f5}
+.chip[aria-current=true] b{color:#C9CED8}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
 #stage{position:relative;min-height:min(64vh,600px);border-radius:0;overflow:hidden;background:#ECE9E1;border:1px solid var(--line);touch-action:pan-y;box-shadow:0 14px 40px -22px rgba(13,13,13,.45)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter .35s}
@@ -99,10 +99,10 @@ h3.sec{font-size:clamp(28px,4vw,40px);margin:0 0 6px;color:var(--navy)}
 .hud.tl{top:12px;left:12px}.hud.tr{top:12px;right:12px}.hud.bl{bottom:12px;left:12px;flex-wrap:wrap}
 .pill{background:rgba(13,13,13,.82);color:var(--iv);border-radius:0;padding:7px 12px;white-space:nowrap}
 .pill.hot{background:var(--navy)}
-#cnt i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #9aa3b5;margin-left:4px;vertical-align:0}#cnt i.on{background:var(--iv);border-color:var(--iv)}#cnt b{margin-left:8px;color:#7cc4f0}
+#cnt i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #9aa3b5;margin-left:4px;vertical-align:0}#cnt i.on{background:var(--iv);border-color:var(--iv)}#cnt b{margin-left:8px;color:var(--iv)}
 #slow{display:none}#stage.slow #slow{display:inline-block}
 .seg{display:flex;background:rgba(13,13,13,.82);border-radius:0;padding:3px}
-.seg button{background:none;border:0;color:#b9c2d3;padding:9px 11px;border-radius:0;cursor:pointer;min-height:38px;font:700 12px "JASO Sans","JASO Sans Pro","Noto Sans KR",sans-serif}
+.seg button{background:none;border:0;color:#BDBBB5;padding:9px 11px;border-radius:0;cursor:pointer;min-height:38px;font:700 12px "JASO Sans","JASO Sans Pro","Noto Sans KR",sans-serif}
 .seg button[aria-pressed=true]{background:var(--iv);color:var(--ink)}
 #foul{position:absolute;inset:0;z-index:2;display:none;align-items:flex-start;justify-content:flex-end;padding:14px;pointer-events:none}
 #stage.mono #foul{display:flex}
@@ -162,7 +162,7 @@ ul.dt li .m{color:var(--mut);white-space:nowrap;flex:none}
 .g button{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:0;border:1px solid var(--navy);background:none;color:var(--navy);cursor:pointer;font:700 13px "JASO Sans","JASO Sans Pro","Noto Sans KR",sans-serif}
 footer{padding-bottom:calc(clamp(36px,5vw,72px) + var(--sb))}
 footer .big{font-size:clamp(40px,8vw,88px);margin:0}
-footer p{color:#b9c2d3;margin:10px 0 0}
+footer p{color:#BDBBB5;margin:10px 0 0}
 footer .cta{display:inline-flex;align-items:center;margin-top:20px;min-height:48px;padding:0 22px;border-radius:0;background:var(--gb);color:var(--night);text-decoration:none;font-weight:900}
 .note{font-size:13px}
 .launch{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(18px,3vw,36px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:0;padding:clamp(18px,3vw,28px)}
@@ -256,6 +256,9 @@ footer .nlogo.fl{display:block;height:44px;color:var(--iv);margin:0 0 18px}
 
 footer .cta{background:var(--iv);color:var(--navy);letter-spacing:.14em}
 body.cap .shot{border:0}
+
+.shot video::-webkit-media-controls,.shot video::-webkit-media-controls-start-playback-button,.shot video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+.shot video{pointer-events:none}
 </style>
 </head>
 <body id="top">
@@ -280,7 +283,7 @@ body.cap .shot{border:0}
       <button role="radio" aria-checked="true" data-src="clips/replay.mp4"><span class="m">LIVE</span>실전 재현</button>
       <button role="radio" aria-checked="false" data-src="clips/match.mp4"><span class="m">SLOW</span>천천히 보기</button>
     </div>
-    <span class="shot"><video src="clips/replay.mp4" muted loop playsinline preload="metadata" aria-label="실전 재현 경기 영상"></video></span>
+    <span class="shot"><video src="clips/replay.mp4" muted loop playsinline preload="auto" autoplay aria-label="실전 재현 경기 영상"></video></span>
   </figure>
   <ul class="nums" aria-label="핵심 숫자">
     <li><b class="w">6</b><span>필드 인원</span></li>
@@ -326,7 +329,7 @@ body.cap .shot{border:0}
     <h3 class="w sec">Play it in 3D.</h3>
     <p class="sub">장면을 골라 직접 돌려보십시오. 드래그하면 필드가 돌아가고, 카메라도 바꿀 수 있습니다.</p>
     <div class="launch">
-      <figure><span class="shot"><video src="clips/r2_rollball.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video></span></figure>
+      <figure><span class="shot"><video src="clips/r2_rollball.mp4" muted loop playsinline autoplay preload="auto" autoplay aria-hidden="true"></video></span></figure>
       <div><p>규칙 장면 10개를 원하는 각도로 돌려보고, 비트마다 멈춰 볼 수 있습니다. 위의 규칙 카드나 아래 용어·필드맵에서 <b>3D로 보기</b>를 눌러도 바로 열립니다.</p>
       <button class="btn pri big" id="open3d">3D 체험 열기</button></div>
     </div>
@@ -442,7 +445,7 @@ const draw=aud=>{const k=AUD[aud]||'n';el.innerHTML=R6.map(r=>`<article class="r
  <ul class="pts">${r[k].map(x=>`<li>${x}</li>`).join('')}</ul>
  <p class="foul"><span class="m">FOUL</span>${r.foul}</p>
  <div class="foot"><button class="go" data-go="${r.go}">3D로 자세히 보기 →</button></div></div>
- <figure><span class="shot"><video src="clips/${r.v}.mp4" muted loop playsinline preload="metadata" aria-label="${r.t} 장면 영상"></video></span><figcaption>${r.cap}</figcaption></figure>
+ <figure><span class="shot"><video src="clips/${r.v}.mp4" muted loop playsinline preload="auto" autoplay aria-label="${r.t} 장면 영상"></video></span><figcaption>${r.cap}</figcaption></figure>
 </article>`).join('');watch();if(window.__tio)document.querySelectorAll('.rule').forEach(r=>__tio.observe(r))};
 /* 목차: 지금 보는 규칙 표시 */
 const toc=document.getElementById('toc'),links=[...toc.querySelectorAll('a')];
@@ -450,8 +453,15 @@ const setH=()=>{const h=document.querySelector('header').offsetHeight;document.d
 const tio=window.__tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const tl=a.parentElement;tl.scrollTo({left:a.offsetLeft-tl.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})}}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)tio.observe(t)});
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io=rm?null:new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}),{threshold:.35});
-function watch(){document.querySelectorAll('.rule video,.match video').forEach(v=>{if(v.dataset.w)return;v.dataset.w=1;if(rm)v.controls=true;else io.observe(v)})}
+/* 모든 영상을 GIF처럼: 소리 없이 자동 반복, 재생 버튼·컨트롤 없음 */
+const vis=new Set();
+const tryPlay=v=>{v.muted=true;v.controls=false;const p=v.play();if(p)p.catch(()=>{})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){vis.add(v);tryPlay(v)}else{vis.delete(v);v.pause()}}),{threshold:.2});
+['touchstart','pointerdown','scroll','keydown'].forEach(t=>addEventListener(t,()=>vis.forEach(v=>{if(v.paused)tryPlay(v)}),{passive:true}));
+function watch(){document.querySelectorAll('.rule video,.match video').forEach(v=>{if(v.dataset.w)return;v.dataset.w=1;
+ v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.controls=false;v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');v.setAttribute('webkit-playsinline','');
+ v.addEventListener('pause',()=>{if(vis.has(v)&&!document.hidden)setTimeout(()=>{if(v.paused&&vis.has(v))tryPlay(v)},300)});
+ io.observe(v)})}
 const setAud=(aud,save)=>{document.body.dataset.aud=aud;document.querySelectorAll('.aud button').forEach(b=>b.setAttribute('aria-checked',b.dataset.aud===aud));draw(aud);
  const rg=document.getElementById('rugby');if(rg)rg.open=aud==='rugby';
  if(save){try{localStorage.setItem('nova-aud',aud)}catch(e){}}};
@@ -826,7 +836,7 @@ scn.add(new THREE.HemisphereLight(...PAL.hemi));
 const sun=new THREE.DirectionalLight(0xffffff,PAL.sun);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-.0004;
 scn.add(sun,sun.target);
-const rim=new THREE.DirectionalLight(0x1389d2,PAL.rim);rim.position.set(20,10,40);scn.add(rim);
+const rim=new THREE.DirectionalLight(0xf3f1ec,PAL.rim);rim.position.set(20,10,40);scn.add(rim);
 
 const flat=(w,h,col,op,x,z,y=0.012)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:col,transparent:op<1,opacity:op,depthWrite:op>=1}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scn.add(m);return m};
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,240),new THREE.MeshStandardMaterial({color:PAL.ground,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scn.add(ground);
