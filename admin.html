@@ -51,6 +51,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid rgba(243,241,236,.25);background:transparent;border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px;min-height:36px}
 .chip.on{background:var(--ink);color:var(--navy);border-color:var(--ink);font-weight:700}
+.del{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:13px}.del span{flex:1;min-width:11em}.del button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,180,168,.5);background:transparent;color:#ffb4a8;cursor:pointer}.del .yes{background:#ffb4a8;color:#3a0d08;font-weight:800}.del .no{border-color:rgba(243,241,236,.3);color:var(--ink)}
 /* list */
 .list{display:grid;gap:10px}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(8,19,42,.55);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.2fr);gap:18px}
@@ -168,7 +169,7 @@ const I={ko:{intro:'운영진 전용 페이지입니다. 등록된 계정으로 
  kTotal:'전체 신청',kNew:'신규 (미연락)',kDone:'확정',kWeek:'최근 7일',bExp:'경험',bSat:'토요일 참여',bSize:'유니폼 사이즈',none:'아직 없습니다',all:'전체',
  noMatch:'조건에 맞는 신청이 없습니다.',noRows:'아직 신청이 없습니다.',applied:'신청',langKo:'국문',langEn:'영문',
  birth:'출생연도',gender:'성별',exp:'경험',goal:'목표',sat:'토요일',size:'사이즈',ref:'알게 된 경로',msg:'남긴 말',status:'상태',note:'운영진 메모 (지원자에게 보이지 않습니다)',saving:'저장 중…',saved:'저장되었습니다 ✓',saveFail:'저장하지 못했습니다.',
- tSp:'후원사',spSearch:'회사 · 담당자 · 연락처 검색',spTotal:'전체 문의',spPerson:'담당자',spWay:'후원 방식',spNo:'아직 후원 문의가 없습니다.',spNoMatch:'조건에 맞는 문의가 없습니다.',spNote:'운영진 메모 (후원사에게 보이지 않습니다)',spAsk:'문의',spFile:'NOVA_후원문의',spH:['문의일시','상태','회사','담당자','연락처','후원 방식','내용','운영진 메모'],way:{'메인 파트너':'메인','유니폼·장비 파트너':'유니폼·장비','현물·공간 파트너':'현물·공간','아직 정하지 않음':'미정'},
+ tSp:'후원사',del:'문의 삭제',delAsk:'삭제하면 되돌릴 수 없습니다.',delYes:'삭제',delNo:'취소',delFail:'삭제하지 못했습니다.',spSearch:'회사 · 담당자 · 연락처 검색',spTotal:'전체 문의',spPerson:'담당자',spWay:'후원 방식',spNo:'아직 후원 문의가 없습니다.',spNoMatch:'조건에 맞는 문의가 없습니다.',spNote:'운영진 메모 (후원사에게 보이지 않습니다)',spAsk:'문의',spFile:'NOVA_후원문의',spH:['문의일시','상태','회사','담당자','연락처','후원 방식','내용','운영진 메모'],way:{'메인 파트너':'메인','유니폼·장비 파트너':'유니폼·장비','현물·공간 파트너':'현물·공간','아직 정하지 않음':'미정'},
  tDash:'대시보드',tList:'신청자 목록',scope:'집계 대상',scAll:'전체 신청',scDone:'확정자만',dGender:'성별',dSize:'유니폼 사이즈',dExp:'경험',dSat:'토요일 참여',dGoal:'목표',dRef:'알게 된 경로',dAge:'연령대',dTrend:'최근 14일 신청',noAns:'미입력',ppl:'명',ages:['10대','20대','30대','40대 이상'],
  st:{'신규':'신규','연락 완료':'연락 완료','확정':'확정','보류':'보류'},
  csvH:['신청일시','상태','이름','연락처','출생연도','성별','경험','목표','토요일 참여','사이즈','알게 된 경로','남긴 말','운영진 메모','언어'],file:'NOVA_신청자'},
@@ -177,7 +178,7 @@ const I={ko:{intro:'운영진 전용 페이지입니다. 등록된 계정으로 
  kTotal:'Total',kNew:'New (not contacted)',kDone:'Confirmed',kWeek:'Last 7 days',bExp:'Experience',bSat:'Saturday',bSize:'Jersey size',none:'None yet',all:'All',
  noMatch:'No applications match.',noRows:'No applications yet.',applied:'applied',langKo:'Korean',langEn:'English',
  birth:'Birth year',gender:'Gender',exp:'Experience',goal:'Goal',sat:'Saturday',size:'Size',ref:'Heard via',msg:'Message',status:'Status',note:'Staff note (not visible to applicants)',saving:'Saving…',saved:'Saved ✓',saveFail:'Could not save.',
- tSp:'Sponsors',spSearch:'Search company, person or contact',spTotal:'Total inquiries',spPerson:'Contact',spWay:'Partnership',spNo:'No sponsor inquiries yet.',spNoMatch:'No inquiries match.',spNote:'Staff note (not visible to sponsors)',spAsk:'received',spFile:'NOVA_sponsors',spH:['Received at','Status','Company','Contact person','Contact','Partnership','Message','Staff note'],way:{'메인 파트너':'Main','유니폼·장비 파트너':'Kit','현물·공간 파트너':'Supply','아직 정하지 않음':'Undecided'},
+ tSp:'Sponsors',del:'Delete inquiry',delAsk:'This cannot be undone.',delYes:'Delete',delNo:'Cancel',delFail:'Could not delete.',spSearch:'Search company, person or contact',spTotal:'Total inquiries',spPerson:'Contact',spWay:'Partnership',spNo:'No sponsor inquiries yet.',spNoMatch:'No inquiries match.',spNote:'Staff note (not visible to sponsors)',spAsk:'received',spFile:'NOVA_sponsors',spH:['Received at','Status','Company','Contact person','Contact','Partnership','Message','Staff note'],way:{'메인 파트너':'Main','유니폼·장비 파트너':'Kit','현물·공간 파트너':'Supply','아직 정하지 않음':'Undecided'},
  tDash:'Dashboard',tList:'Applicants',scope:'Counting',scAll:'All applicants',scDone:'Confirmed only',dGender:'Gender',dSize:'Jersey size',dExp:'Experience',dSat:'Saturday',dGoal:'Goal',dRef:'Heard via',dAge:'Age group',dTrend:'Last 14 days',noAns:'No answer',ppl:'',ages:['Teens','20s','30s','40+'],
  st:{'신규':'New','연락 완료':'Contacted','확정':'Confirmed','보류':'On hold'},
  csvH:['Applied at','Status','Name','Phone','Birth year','Gender','Experience','Goal','Saturday','Size','Heard via','Message','Staff note','Language'],file:'NOVA_applicants'}};
@@ -280,12 +281,20 @@ function renderSp(){
   <div class="who"><b>${esc(r.company)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(t('st')[r.status]||r.status)}</span>${link}<small>${fmt(r.created_at)} ${t('spAsk')}</small></div>
   <dl><dt>${t('spWay')}</dt><dd><b>${esc(t('way')[r.way]||r.way)}</b></dd><dt>${t('spPerson')}</dt><dd>${esc(r.person)}</dd><dt>${t('msg')}</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.memo||'-')}</dd></dl>
   <div class="side"><select aria-label="${t('status')}">${STATUS.map(x=>`<option value="${x}"${x===r.status?' selected':''}>${t('st')[x]}</option>`).join('')}</select>
-   <textarea placeholder="${t('spNote')}" aria-label="${t('spNote')}">${esc(r.admin_note||'')}</textarea><span class="saved"></span></div>
+   <textarea placeholder="${t('spNote')}" aria-label="${t('spNote')}">${esc(r.admin_note||'')}</textarea><span class="saved"></span><div class="del"><button type="button" data-del="ask">${t('del')}</button></div></div>
  </article>`}).join('');
 }
 $('spWay').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){spWay=b.dataset.w;renderSp()}});
 $('spSt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){spSt=b.dataset.s;renderSp()}});
 $('spQ').addEventListener('input',e=>{spQ=e.target.value.trim();renderSp()});
+// 삭제: 한 번 더 확인한 뒤 데이터베이스에서 완전히 지웁니다
+$('spList').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const c=b.closest('.card'),box=b.parentNode,k=b.dataset.del;
+ if(k==='ask'){box.innerHTML=`<span>${t('delAsk')}</span><button type="button" class="no" data-del="no">${t('delNo')}</button><button type="button" class="yes" data-del="yes">${t('delYes')}</button>`;box.querySelector('.no').focus();return}
+ if(k==='no'){box.innerHTML=`<button type="button" data-del="ask">${t('del')}</button>`;box.firstChild.focus();return}
+ b.disabled=true;const {data,error}=await sb.from('nova_sponsor_inquiries').delete().eq('id',c.dataset.id).select('id');
+ if(error||!data.length){b.disabled=false;c.querySelector('.saved').textContent=t('delFail');return}
+ sp=sp.filter(x=>x.id!==c.dataset.id);renderKpis();renderSp()
+});
 $('spList').addEventListener('change',async e=>{const c=e.target.closest('.card');if(!c)return;
  const patch=e.target.tagName==='SELECT'?{status:e.target.value}:{admin_note:e.target.value},ok=c.querySelector('.saved');ok.textContent=t('saving');
  const {data,error}=await sb.from('nova_sponsor_inquiries').update(patch).eq('id',c.dataset.id).select('id');
