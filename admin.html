@@ -126,11 +126,17 @@ dt{color:var(--mute)}dd{margin:0}
   </header>
 
   <div class="kpis" id="kpis"></div>
-  <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="dash" data-k="tDash"></button><button type="button" class="tab" data-tab="list" data-k="tList"></button></div>
+  <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="dash" data-k="tDash"></button><button type="button" class="tab" data-tab="list" data-k="tList"></button><button type="button" class="tab" data-tab="sp"><span data-k="tSp"></span> <span id="spN"></span></button></div>
 
   <div id="pDash">
    <div class="dtop"><span data-k="scope"></span><div class="chips" id="scope"></div></div>
    <div class="dgrid" id="dash"></div>
+  </div>
+
+  <div id="pSp" class="hide">
+   <div class="chips" id="spWay" style="margin-bottom:10px"></div>
+   <div class="tools"><label class="f"><input id="spQ" type="search" data-kp="spSearch"></label><div class="chips" id="spSt"></div></div>
+   <div class="list" id="spList"></div>
   </div>
 
   <div id="pList" class="hide">
@@ -162,6 +168,7 @@ const I={ko:{intro:'운영진 전용 페이지입니다. 등록된 계정으로 
  kTotal:'전체 신청',kNew:'신규 (미연락)',kDone:'확정',kWeek:'최근 7일',bExp:'경험',bSat:'토요일 참여',bSize:'유니폼 사이즈',none:'아직 없습니다',all:'전체',
  noMatch:'조건에 맞는 신청이 없습니다.',noRows:'아직 신청이 없습니다.',applied:'신청',langKo:'국문',langEn:'영문',
  birth:'출생연도',gender:'성별',exp:'경험',goal:'목표',sat:'토요일',size:'사이즈',ref:'알게 된 경로',msg:'남긴 말',status:'상태',note:'운영진 메모 (지원자에게 보이지 않습니다)',saving:'저장 중…',saved:'저장되었습니다 ✓',saveFail:'저장하지 못했습니다.',
+ tSp:'후원사',spSearch:'회사 · 담당자 · 연락처 검색',spTotal:'전체 문의',spPerson:'담당자',spWay:'후원 방식',spNo:'아직 후원 문의가 없습니다.',spNoMatch:'조건에 맞는 문의가 없습니다.',spNote:'운영진 메모 (후원사에게 보이지 않습니다)',spAsk:'문의',spFile:'NOVA_후원문의',spH:['문의일시','상태','회사','담당자','연락처','후원 방식','내용','운영진 메모'],way:{'메인 파트너':'메인','유니폼·장비 파트너':'유니폼·장비','현물·공간 파트너':'현물·공간','아직 정하지 않음':'미정'},
  tDash:'대시보드',tList:'신청자 목록',scope:'집계 대상',scAll:'전체 신청',scDone:'확정자만',dGender:'성별',dSize:'유니폼 사이즈',dExp:'경험',dSat:'토요일 참여',dGoal:'목표',dRef:'알게 된 경로',dAge:'연령대',dTrend:'최근 14일 신청',noAns:'미입력',ppl:'명',ages:['10대','20대','30대','40대 이상'],
  st:{'신규':'신규','연락 완료':'연락 완료','확정':'확정','보류':'보류'},
  csvH:['신청일시','상태','이름','연락처','출생연도','성별','경험','목표','토요일 참여','사이즈','알게 된 경로','남긴 말','운영진 메모','언어'],file:'NOVA_신청자'},
@@ -170,6 +177,7 @@ const I={ko:{intro:'운영진 전용 페이지입니다. 등록된 계정으로 
  kTotal:'Total',kNew:'New (not contacted)',kDone:'Confirmed',kWeek:'Last 7 days',bExp:'Experience',bSat:'Saturday',bSize:'Jersey size',none:'None yet',all:'All',
  noMatch:'No applications match.',noRows:'No applications yet.',applied:'applied',langKo:'Korean',langEn:'English',
  birth:'Birth year',gender:'Gender',exp:'Experience',goal:'Goal',sat:'Saturday',size:'Size',ref:'Heard via',msg:'Message',status:'Status',note:'Staff note (not visible to applicants)',saving:'Saving…',saved:'Saved ✓',saveFail:'Could not save.',
+ tSp:'Sponsors',spSearch:'Search company, person or contact',spTotal:'Total inquiries',spPerson:'Contact',spWay:'Partnership',spNo:'No sponsor inquiries yet.',spNoMatch:'No inquiries match.',spNote:'Staff note (not visible to sponsors)',spAsk:'received',spFile:'NOVA_sponsors',spH:['Received at','Status','Company','Contact person','Contact','Partnership','Message','Staff note'],way:{'메인 파트너':'Main','유니폼·장비 파트너':'Kit','현물·공간 파트너':'Supply','아직 정하지 않음':'Undecided'},
  tDash:'Dashboard',tList:'Applicants',scope:'Counting',scAll:'All applicants',scDone:'Confirmed only',dGender:'Gender',dSize:'Jersey size',dExp:'Experience',dSat:'Saturday',dGoal:'Goal',dRef:'Heard via',dAge:'Age group',dTrend:'Last 14 days',noAns:'No answer',ppl:'',ages:['Teens','20s','30s','40+'],
  st:{'신규':'New','연락 완료':'Contacted','확정':'Confirmed','보류':'On hold'},
  csvH:['Applied at','Status','Name','Phone','Birth year','Gender','Experience','Goal','Saturday','Size','Heard via','Message','Staff note','Language'],file:'NOVA_applicants'}};
@@ -182,6 +190,7 @@ function applyLang(){document.documentElement.lang=lang;
  document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
  if(rows.length||!$('vApp').classList.contains('hide'))render();}
 document.addEventListener('click',e=>{const b=e.target.closest('.lsw button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('nova-lang',lang)}catch(_){};if($('lMsg').textContent)$('lMsg').textContent='';applyLang()});
+let sp=[],spErr=false,spWay='전체',spSt='전체',spQ='';
 let rows=[],filter='전체',query='',tab='dash',scope='all';
 
 function show(v){['vLogin','vApp','vLoad'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
@@ -202,14 +211,16 @@ $('fLogin').addEventListener('submit',async e=>{
  if(error){$('lMsg').textContent=t('badLogin');return}
  start();
 });
-$('bOut').onclick=async()=>{await sb.auth.signOut();rows=[];show('vLogin')};
+$('bOut').onclick=async()=>{await sb.auth.signOut();rows=[];sp=[];show('vLogin')};
 $('bRefresh').onclick=()=>load();
 
 async function load(){
  $('list').innerHTML=`<div class="empty">${t('loading')}</div>`;
  const {data,error}=await sb.from('nova_applications').select('*').order('created_at',{ascending:false});
  if(error){$('list').innerHTML=`<div class="empty">${t('loadFail')}</div>`;return}
- rows=data.map(norm);render();
+ rows=data.map(norm);
+ const s2=await sb.from('nova_sponsor_inquiries').select('*').order('created_at',{ascending:false});
+ sp=s2.data||[];spErr=!!s2.error;render();
 }
 
 
@@ -246,14 +257,44 @@ function renderDash(){
  ].join('');
 }
 document.addEventListener('click',e=>{
- const tb=e.target.closest('.tab');if(tb){tab=tb.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===tb));$('pDash').classList.toggle('hide',tab!=='dash');$('pList').classList.toggle('hide',tab!=='list');return}
+ const tb=e.target.closest('.tab');if(tb){tab=tb.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===tb));$('pDash').classList.toggle('hide',tab!=='dash');$('pList').classList.toggle('hide',tab!=='list');$('pSp').classList.toggle('hide',tab!=='sp');renderKpis();return}
  const sc=e.target.closest('[data-sc]');if(sc){scope=sc.dataset.sc;renderDash()}
 });
 function count(key){const m={};rows.forEach(r=>{(key==='sat'?(r.sat?r.sat.split(', '):[]):[r[key]]).forEach(v=>{if(v)m[v]=(m[v]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function renderKpis(){
+ const src=tab==='sp'?sp:rows,by=x=>src.filter(r=>r.status===x).length,week=src.filter(r=>Date.now()-new Date(r.created_at)<7*864e5).length;
+ $('kpis').innerHTML=[[t(tab==='sp'?'spTotal':'kTotal'),src.length],[t('kNew'),by('신규')],[t('kDone'),by('확정')],[t('kWeek'),week]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+// 후원사 탭: 후원 방식(메인·장비·현물)과 진행 상태로 나눠 봅니다
+const WAYS=['메인 파트너','유니폼·장비 파트너','현물·공간 파트너','아직 정하지 않음'];
+function renderSp(){
+ const nw=sp.filter(r=>r.status==='신규').length;$('spN').textContent=nw||'';
+ const inWay=sp.filter(r=>spWay==='전체'||r.way===spWay);
+ $('spWay').innerHTML=['전체',...WAYS].map(w=>`<button type="button" class="chip${w===spWay?' on':''}" data-w="${w}">${w==='전체'?t('all'):t('way')[w]} ${w==='전체'?sp.length:sp.filter(r=>r.way===w).length}</button>`).join('');
+ $('spSt').innerHTML=['전체',...STATUS].map(x=>`<button type="button" class="chip${x===spSt?' on':''}" data-s="${x}">${x==='전체'?t('all'):t('st')[x]} ${x==='전체'?inWay.length:inWay.filter(r=>r.status===x).length}</button>`).join('');
+ const q=spQ.toLowerCase(),list=inWay.filter(r=>(spSt==='전체'||r.status===spSt)&&(!q||[r.company,r.person,r.reach].join(' ').toLowerCase().includes(q)));
+ if(spErr||!list.length){$('spList').innerHTML=`<div class="empty">${spErr?t('loadFail'):sp.length?t('spNoMatch'):t('spNo')}</div>`;return}
+ $('spList').innerHTML=list.map(r=>{const mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.reach),num=r.reach.replace(/[^0-9+]/g,'');
+  const link=mail?`<a class="tel" href="mailto:${esc(r.reach)}">${esc(r.reach)}</a>`:num.length>=8?`<a class="tel" href="tel:${esc(num)}">${esc(r.reach)}</a>`:`<span class="tel">${esc(r.reach)}</span>`;
+  return `<article class="card" data-id="${esc(r.id)}">
+  <div class="who"><b>${esc(r.company)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(t('st')[r.status]||r.status)}</span>${link}<small>${fmt(r.created_at)} ${t('spAsk')}</small></div>
+  <dl><dt>${t('spWay')}</dt><dd><b>${esc(t('way')[r.way]||r.way)}</b></dd><dt>${t('spPerson')}</dt><dd>${esc(r.person)}</dd><dt>${t('msg')}</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.memo||'-')}</dd></dl>
+  <div class="side"><select aria-label="${t('status')}">${STATUS.map(x=>`<option value="${x}"${x===r.status?' selected':''}>${t('st')[x]}</option>`).join('')}</select>
+   <textarea placeholder="${t('spNote')}" aria-label="${t('spNote')}">${esc(r.admin_note||'')}</textarea><span class="saved"></span></div>
+ </article>`}).join('');
+}
+$('spWay').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){spWay=b.dataset.w;renderSp()}});
+$('spSt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){spSt=b.dataset.s;renderSp()}});
+$('spQ').addEventListener('input',e=>{spQ=e.target.value.trim();renderSp()});
+$('spList').addEventListener('change',async e=>{const c=e.target.closest('.card');if(!c)return;
+ const patch=e.target.tagName==='SELECT'?{status:e.target.value}:{admin_note:e.target.value},ok=c.querySelector('.saved');ok.textContent=t('saving');
+ const {data,error}=await sb.from('nova_sponsor_inquiries').update(patch).eq('id',c.dataset.id).select('id');
+ if(error||!data.length){ok.textContent=t('saveFail');return}
+ Object.assign(sp.find(x=>x.id===c.dataset.id),patch);ok.textContent=t('saved');if(patch.status){renderKpis();renderSp()}
+});
 function render(){
  const n=rows.length,by=s=>rows.filter(r=>r.status===s).length;
- const week=rows.filter(r=>Date.now()-new Date(r.created_at)<7*864e5).length;
- $('kpis').innerHTML=[[t('kTotal'),n],[t('kNew'),by('신규')],[t('kDone'),by('확정')],[t('kWeek'),week]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ renderKpis();renderSp();
  renderDash();
  $('chips').innerHTML=['전체',...STATUS].map(s=>`<button type="button" class="chip${s===filter?' on':''}" data-s="${s}">${s==='전체'?t('all'):t('st')[s]} ${s==='전체'?n:by(s)}</button>`).join('');
  const q=query.replace(/-/g,'').toLowerCase();
@@ -284,11 +325,12 @@ $('list').addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)
 });
 
 $('bCsv').onclick=()=>{
- const H=['created_at','status','name','phone','birth_year','gender','experience','goal','sat','jersey_size','referral','message','admin_note','lang'].map((k,i)=>[t('csvH')[i],k]);
+ const isSp=tab==='sp',src=isSp?sp:rows;
+ const H=isSp?['created_at','status','company','person','reach','way','memo','admin_note'].map((k,i)=>[t('spH')[i],k]):['created_at','status','name','phone','birth_year','gender','experience','goal','sat','jersey_size','referral','message','admin_note','lang'].map((k,i)=>[t('csvH')[i],k]);
  const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
- const csv='﻿'+[H.map(h=>cell(h[0])).join(','),...rows.map(r=>H.map(([,k])=>cell(k==='created_at'?new Date(r[k]).toLocaleString(lang==='en'?'en-GB':'ko-KR'):k==='status'?t('st')[r[k]]:k==='sat'?(r.sat||'').split(', ').map(dv).join(', '):dv(r[k]))).join(','))].join('\r\n');
+ const csv='﻿'+[H.map(h=>cell(h[0])).join(','),...src.map(r=>H.map(([,k])=>cell(k==='way'?t('way')[r[k]]:k==='created_at'?new Date(r[k]).toLocaleString(lang==='en'?'en-GB':'ko-KR'):k==='status'?t('st')[r[k]]:k==='sat'?(r.sat||'').split(', ').map(dv).join(', '):dv(r[k]))).join(','))].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- const d=new Date();a.download=`${t('file')}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
+ const d=new Date();a.download=`${t(isSp?'spFile':'file')}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.csv`;
  document.body.appendChild(a);a.click();a.remove();
 };
 
