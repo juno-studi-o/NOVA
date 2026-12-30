@@ -28,7 +28,8 @@ p{margin:0}.lead{font-size:clamp(17px,2vw,21px);font-weight:700;line-height:1.6;
 header{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;padding:18px var(--g)}
 header img{height:36px;display:block}
 header nav{margin-left:auto;display:flex;gap:24px;font-weight:700;font-size:15px}header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
-@media(max-width:640px){header nav a:not(:last-child){display:none}}
+.lsw{display:flex;margin-left:18px;border:1px solid var(--line);border-radius:3px;overflow:hidden}.lsw button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}.lsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:640px){header nav a:not(:last-child){display:none}.lsw{margin-left:14px}}
 #hero{min-height:min(100svh,880px);display:flex;align-items:flex-end;padding-top:110px;padding-bottom:clamp(84px,9vw,96px);overflow:hidden;isolation:isolate}
 /* 돌아가는 공: 사진(img) 위에 3D(canvas)를 겹치고, 준비되면 사진을 숨깁니다 */
 .b3{position:relative;aspect-ratio:884/781;display:block;padding:0;border:0;background:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.b3:active{cursor:grabbing}
@@ -44,7 +45,7 @@ header nav{margin-left:auto;display:flex;gap:24px;font-weight:700;font-size:15px
 #hero .btn{margin-top:26px}
 @media(min-width:761px){#hero{align-items:center;padding-top:120px}#hero h1{font-size:clamp(32px,4.1vw,60px)}#hero .lead{max-width:22em}#hero .ball{top:50%;translate:0 -46%}#hero .ball{width:min(53vw,800px);right:max(-4vw,calc(50% - 720px))}}
 </style>
-<header id="top"><a href="#top" aria-label="NOVA 처음으로"><img src="img/nova-logo.png" alt="NOVA"></a><nav aria-label="메뉴"><a href="#why">왜 노바인가</a><a href="#ways">후원 방식</a><a href="#contact">후원 문의</a></nav></header>
+<header id="top"><a href="#top" aria-label="NOVA 처음으로"><img src="img/nova-logo.png" alt="NOVA"></a><nav aria-label="메뉴"><a href="#why">왜 노바인가</a><a href="#ways">후원 방식</a><a href="#contact">후원 문의</a></nav><div class="lsw" role="group" aria-label="Language"><button type="button" data-l="ko" aria-pressed="true">KO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></header>
 <main>
 <section id="hero"><button class="b3 ball" id="spin" type="button" aria-label="돌아가는 럭비공. 누르면 멈추거나 다시 돌고, 꾹 누르면 빨라집니다"><img src="img/nova-ball.webp" alt=""><canvas></canvas></button>
 <div class="in"><h1>Back the<br>new standard.</h1><p class="lead">대한민국 터치럭비의 더 높은 기준을 함께 세울 첫 파트너를 찾습니다.</p><a class="btn" href="#contact">후원 문의하기</a><p class="hint">공을 꾹 누르면 빨라지고, 한 번 누르면 멈춥니다.</p></div></section>
@@ -119,6 +120,95 @@ footer{padding:30px var(--g) 96px;display:flex;flex-wrap:wrap;gap:10px 28px;bord
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
 const ways=['메인 파트너','유니폼·장비 파트너','현물·공간 파트너','아직 정하지 않음'];
 $('pick').innerHTML=ways.map((w,i)=>`<label class="chip"><input type="radio" name="way" id="way${i}" value="${w}">${w}</label>`).join('');
+// ---------- 한국어 / 영어 ----------
+// 왼쪽이 한국어, 오른쪽이 영어입니다. 화면의 한국어 문구를 고치면 여기 왼쪽도 똑같이 고쳐 주세요
+const EN={
+  "왜 노바인가":"Why NOVA",
+  "후원 방식":"Partnership",
+  "후원 문의":"Contact",
+  "NOVA 처음으로":"NOVA, back to top",
+  "메뉴":"Menu",
+  "돌아가는 럭비공. 누르면 멈추거나 다시 돌고, 꾹 누르면 빨라집니다":"Spinning rugby ball. Tap to stop or start, hold to speed up",
+  "브랜드 이름이 올라간 럭비공. 누르면 멈추거나 다시 돌고, 꾹 누르면 빨라집니다":"Rugby ball with your brand name. Tap to stop or start, hold to speed up",
+  "대한민국 터치럭비의 더 높은 기준을 함께 세울 첫 파트너를 찾습니다.":"We are looking for our first partners to set a higher standard for touch rugby in Korea.",
+  "후원 문의하기":"Become a partner",
+  "공을 꾹 누르면 빨라지고, 한 번 누르면 멈춥니다.":"Hold the ball to speed it up. Tap once to stop.",
+  "NOVA TOUCH CLUB은 대한민국 터치럭비에 더 높은 기준을 세우는 독립 엘리트 퍼포먼스 클럽입니다.":"NOVA TOUCH CLUB is an independent, elite performance club setting a higher standard for touch rugby in Korea.",
+  "시작을 함께한 이름":"There from the start",
+  "지금은 창단 시즌입니다. 첫 파트너는 팀이 만들어지는 과정부터 함께합니다.":"This is our founding season. Our first partners will be with us as the team takes shape.",
+  "더 높은 무대를 향한 팀":"Aiming for a bigger stage",
+  "선수 육성, 국제 경쟁력, 국가대표 배출을 목표로 FIT(국제터치연맹) 공식 규칙에 따라 매주 토요일 훈련합니다.":"We train every Saturday under official FIT (Federation of International Touch) rules. Our goals are to develop players, compete internationally and prepare athletes for national selection.",
+  "브랜드까지 설계하는 팀":"A team built as a brand",
+  "유니폼, 영상, 웹사이트를 하나의 스타일로 만듭니다. 파트너의 로고도 그 안에서 보여 드립니다.":"Our kit, videos and website share one style, and your logo appears as part of it.",
+  "터치럭비는 태클 대신 손으로 터치하는 6대 6 럭비입니다.":"Touch rugby is six-a-side rugby with a touch of the hand in place of the tackle.",
+  "3D 룰북 보기":"See the 3D rulebook",
+  "브랜드 이름을 넣으면 노바의 공 위에 올라갑니다.":"Type your brand name to see it on a NOVA ball.",
+  "브랜드 이름":"Brand name",
+  "예: 우리 회사 이름":"e.g. your company name",
+  "로고 파일 넣기":"Add a logo",
+  "이 이름으로 문의하기":"Enquire with this name",
+  "로고는 이 화면에서만 보이고 어디에도 전송되지 않습니다.":"Your logo is only shown on this screen and is never uploaded.",
+  "꾹 누르면 빠르게, 한 번 누르면 멈춤":"Hold to speed up, tap to stop",
+  "콘셉트 이미지 · 팀 공 제작 시 협의":"Concept image · to be agreed if team balls are made",
+  "규모와 기간은 함께 정합니다. 후원은 훈련 환경, 장비, 대회 참가, 선수 육성에 씁니다.":"We agree the size and length of each partnership together. Support goes towards training, equipment, tournaments and player development.",
+  "시즌 전체를 함께하는 대표 파트너":"Our lead partner for the whole season",
+  "단체 사진용 팀 현수막 로고":"Logo on the banner used in team photos",
+  "릴스 엔딩카드와 웹사이트 첫 화면 로고":"Logo on Reels end cards and the website home page",
+  "시즌 활동 리포트":"Season activity report",
+  "새 대회복 제작 시 등판 로고 우선 협의":"First option to discuss a back logo when we make new match kit",
+  "메인으로 문의":"Enquire about Main",
+  "유니폼과 장비를 함께 만드는 파트너":"Partners who help make our kit and equipment",
+  "제품 착용 훈련 콘텐츠":"Training content with players in your products",
+  "선수 착용 후기 전달":"Feedback from players who use them",
+  "팀 공, 새 대회복 소매 제작 시 로고 협의":"Logo on team balls or match kit sleeves, to be discussed when we make them",
+  "장비로 문의":"Enquire about Kit",
+  "음료, 회복 용품, 운동 공간을 지원하는 파트너":"Partners who provide drinks, recovery products or training space",
+  "훈련 현장에서 제품 사용":"Your products used at training",
+  "제품이 담긴 훈련 콘텐츠":"Training content featuring your products",
+  "인스타그램 계정 태그":"Instagram account tags",
+  "현물로 문의":"Enquire about Supply",
+  "모든 파트너에게":"For every partner",
+  "인스타그램 파트너 발표 게시물, 웹사이트 로고와 링크, 임직원 터치럭비 체험 초대":"An Instagram announcement, your logo and link on our website, and a touch rugby session for your staff",
+  "후원 문의를 남겨 주세요.":"Tell us about your brand.",
+  "문의 내용을 운영진이 함께 확인합니다.":"Our team reads your enquiry together.",
+  "후원 방식과 로고 위치를 상의합니다.":"We discuss the type of partnership and where your logo goes.",
+  "합의한 내용을 문서로 정리하고 시작합니다.":"We put what we agree in writing and get started.",
+  "인스타그램 메시지로도 문의할 수 있습니다.":"You can also message us on Instagram.",
+  "회사 또는 브랜드":"Company or brand",
+  "담당자 이름":"Your name",
+  "이메일 또는 연락처":"Email or phone",
+  "관심 있는 방식":"Type of partnership",
+  "전하고 싶은 내용 (선택)":"Message (optional)",
+  "메인 파트너":"Main partner",
+  "유니폼·장비 파트너":"Kit partner",
+  "현물·공간 파트너":"Supply partner",
+  "아직 정하지 않음":"Not sure yet",
+  "후원 상담을 위해 회사명, 담당자 이름, 연락처, 문의 내용을 수집하는 데 동의합니다. 상담이 끝나면 삭제합니다.":"I agree to NOVA collecting my company name, name, contact details and message to discuss sponsorship. They will be deleted once our discussions end.",
+  "문의 보내기":"Send enquiry",
+  "선수 지원":"Join as a player",
+  "이미지 파일을 골라 주세요.":"Please choose an image file.",
+  "이 파일은 열 수 없습니다. PNG나 JPG로 넣어 주세요.":"This file could not be opened. Please use a PNG or JPG.",
+  "회사 또는 브랜드를 적어 주세요.":"Please enter your company or brand.",
+  "담당자 이름을 적어 주세요.":"Please enter your name.",
+  "이메일이나 연락처를 적어 주세요.":"Please enter an email or phone number.",
+  "관심 있는 방식을 골라 주세요.":"Please choose a type of partnership.",
+  "개인정보 수집 동의가 필요합니다.":"Please agree to the collection of your details.",
+  "보내는 중입니다.":"Sending…",
+  "문의가 접수되었습니다. 운영진이 확인한 뒤 연락드리겠습니다.":"Thank you. We have received your enquiry and will be in touch.",
+  "전송하지 못했습니다. 잠시 후 다시 시도하거나 인스타그램 @_novatouch로 연락해 주세요.":"Your enquiry could not be sent. Please try again shortly or message @_novatouch on Instagram.",
+  "NOVA 후원사 모집":"Partner with NOVA"};
+const KO=Object.fromEntries(Object.entries(EN).map(([k,v])=>[v,k]));
+let lang='ko';
+const L=t=>lang==='en'?EN[t]||t:EN[t]?t:KO[t]||t;
+function setLang(l,save){lang=l;document.documentElement.lang=l;document.title=L(document.title);
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1);
+  while(w.nextNode()){const n=w.currentNode,t=n.nodeValue.trim();if(t&&L(t)!==t)n.nodeValue=n.nodeValue.replace(t,()=>L(t))}
+  for(const a of['aria-label','placeholder'])all('['+a+']').forEach(e=>e.setAttribute(a,L(e.getAttribute(a))));
+  all('.lsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(save)try{localStorage.setItem('nova-lang',l)}catch(_){}}
+all('.lsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
+// 주소 끝에 ?lang=en 을 붙이면 영어로 열립니다. 없으면 전에 고른 언어, 그것도 없으면 휴대폰 언어를 따릅니다
+{let l=new URLSearchParams(location.search).get('lang');if(l!=='ko'&&l!=='en'){try{l=localStorage.getItem('nova-lang')}catch(_){}}if(l!=='ko'&&l!=='en')l=(navigator.language||'').startsWith('ko')?'ko':'en';setLang(l)}
 let logo=null;
 // ---------- 돌아가는 공 ----------
 // 사진 속 공 표면을 펼친 그림(ball-skin.webp)을 럭비공 모양에 입혀 그립니다.
@@ -174,21 +264,21 @@ function draw(show){if(!mine)return;const g=paint.getContext('2d'),W=500,H=190,c
   g.restore();mine.skin(paint);
   if(show===true){const P=Math.PI;mine.goal=NAME+P*Math.round((mine.roll-NAME)/P);mine.rest=performance.now()+6000}}
 $('brand').addEventListener('input',()=>{logo=null;$('logo').value='';$('company').value=$('brand').value;draw(true)});
-$('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('lmsg').textContent='이미지 파일을 골라 주세요.';return}
-  const r=new FileReader;r.onload=()=>{const i=new Image;i.onload=()=>{if(!i.width){i.width=600;i.height=300}logo=i;draw(true)};i.onerror=()=>{$('lmsg').textContent='이 파일은 열 수 없습니다. PNG나 JPG로 넣어 주세요.'};i.src=r.result};r.readAsDataURL(f)});
+$('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('lmsg').textContent=L('이미지 파일을 골라 주세요.');return}
+  const r=new FileReader;r.onload=()=>{const i=new Image;i.onload=()=>{if(!i.width){i.width=600;i.height=300}logo=i;draw(true)};i.onerror=()=>{$('lmsg').textContent=L('이 파일은 열 수 없습니다. PNG나 JPG로 넣어 주세요.')};i.src=r.result};r.readAsDataURL(f)});
 all('[data-w]').forEach(b=>b.onclick=()=>{$('way'+ways.indexOf(b.dataset.w)).checked=true;$('contact').scrollIntoView()});
 // 문의를 nova-touch 데이터베이스에 저장합니다. 이 키는 공개용이라 저장만 되고, 읽기는 운영진만 됩니다
 const SB_URL='https://thugxamfaltswetjpkaj.supabase.co',SB_KEY='sb_publishable_qtRLnFzBu7D08rwPUrgM2Q_TXUeyXRo';
 $('f').addEventListener('submit',async e=>{e.preventDefault();const bad=[['company','회사 또는 브랜드를 적어 주세요.'],['person','담당자 이름을 적어 주세요.'],['reach','이메일이나 연락처를 적어 주세요.']].find(([i])=>!$(i).value.trim());
-  if(bad){$('msg').textContent=bad[1];$(bad[0]).focus();return}
-  if(!document.querySelector('[name=way]:checked')){$('msg').textContent='관심 있는 방식을 골라 주세요.';$('way0').focus();return}
-  if(!$('agree').checked){$('msg').textContent='개인정보 수집 동의가 필요합니다.';$('agree').focus();return}
-  const row={company:$('company').value.trim(),person:$('person').value.trim(),reach:$('reach').value.trim(),way:document.querySelector('[name=way]:checked').value,memo:$('memo').value.trim()||null,consent:true};
-  $('send').disabled=true;$('msg').textContent='보내는 중입니다.';
+  if(bad){$('msg').textContent=L(bad[1]);$(bad[0]).focus();return}
+  if(!document.querySelector('[name=way]:checked')){$('msg').textContent=L('관심 있는 방식을 골라 주세요.');$('way0').focus();return}
+  if(!$('agree').checked){$('msg').textContent=L('개인정보 수집 동의가 필요합니다.');$('agree').focus();return}
+  const row={company:$('company').value.trim(),person:$('person').value.trim(),reach:$('reach').value.trim(),way:document.querySelector('[name=way]:checked').value,memo:$('memo').value.trim()||null,consent:true,lang};
+  $('send').disabled=true;$('msg').textContent=L('보내는 중입니다.');
   try{
     if(!$('site').value){const r=await fetch(SB_URL+'/rest/v1/nova_sponsor_inquiries',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw r.status}
-    $('f').reset();$('msg').textContent='문의가 접수되었습니다. 운영진이 확인한 뒤 연락드리겠습니다.';
-  }catch(_){$('msg').textContent='전송하지 못했습니다. 잠시 후 다시 시도하거나 인스타그램 @_novatouch로 연락해 주세요.'}
+    $('f').reset();$('msg').textContent=L('문의가 접수되었습니다. 운영진이 확인한 뒤 연락드리겠습니다.');
+  }catch(_){$('msg').textContent=L('전송하지 못했습니다. 잠시 후 다시 시도하거나 인스타그램 @_novatouch로 연락해 주세요.')}
   $('send').disabled=false});
 document.fonts?.load('900 40px Archivo').then(()=>draw());document.fonts?.ready.then(()=>draw());
 }</script>

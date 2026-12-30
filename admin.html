@@ -278,7 +278,7 @@ function renderSp(){
  $('spList').innerHTML=list.map(r=>{const mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.reach),num=r.reach.replace(/[^0-9+]/g,'');
   const link=mail?`<a class="tel" href="mailto:${esc(r.reach)}">${esc(r.reach)}</a>`:num.length>=8?`<a class="tel" href="tel:${esc(num)}">${esc(r.reach)}</a>`:`<span class="tel">${esc(r.reach)}</span>`;
   return `<article class="card" data-id="${esc(r.id)}">
-  <div class="who"><b>${esc(r.company)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(t('st')[r.status]||r.status)}</span>${link}<small>${fmt(r.created_at)} ${t('spAsk')}</small></div>
+  <div class="who"><b>${esc(r.company)}</b><span class="st st-${esc(r.status.replace(' ',''))}">${esc(t('st')[r.status]||r.status)}</span>${link}<small>${fmt(r.created_at)} ${t('spAsk')} · ${r.lang==='en'?t('langEn'):t('langKo')}</small></div>
   <dl><dt>${t('spWay')}</dt><dd><b>${esc(t('way')[r.way]||r.way)}</b></dd><dt>${t('spPerson')}</dt><dd>${esc(r.person)}</dd><dt>${t('msg')}</dt><dd style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.memo||'-')}</dd></dl>
   <div class="side"><select aria-label="${t('status')}">${STATUS.map(x=>`<option value="${x}"${x===r.status?' selected':''}>${t('st')[x]}</option>`).join('')}</select>
    <textarea placeholder="${t('spNote')}" aria-label="${t('spNote')}">${esc(r.admin_note||'')}</textarea><span class="saved"></span><div class="del"><button type="button" data-del="ask">${t('del')}</button></div></div>
